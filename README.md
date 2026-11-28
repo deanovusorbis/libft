@@ -1,1 +1,98 @@
-# libft-current
+*This project has been created as part of the 42 curriculum by natlas.*
+
+# LIBFT
+
+## Description
+
+The main goal of this project is for 42 students to create their own static
+library, `libft.a`. This library contains functions that will be used in many
+later projects of the curriculum.
+
+In this project, I reimplemented some functions of the C standard library
+(libc) from scratch, in order to understand how they work. In addition, I
+wrote helper functions that are not part of libc, as well as functions for
+working with linked lists. The function prototypes are gathered in the
+`libft.h` header file, and the library is built with a `Makefile`.
+
+## Library contents
+
+### Part 1: Libc functions
+
+#### `<ctype.h>`
+
+- `ft_isalpha`: Checks whether a character is a letter (`a`–`z`, `A`–`Z`).
+- `ft_isdigit`: Checks whether a character is a decimal digit (`0`–`9`).
+- `ft_isalnum`: Checks whether a character is a letter or a digit.
+- `ft_isascii`: Checks whether a value belongs to the ASCII set (0–127).
+- `ft_isprint`: Checks whether a character is printable, including space.
+- `ft_toupper`: Converts a lowercase letter to uppercase.
+- `ft_tolower`: Converts an uppercase letter to lowercase.
+
+## Instructions
+
+### Requirements
+
+- A C compiler (`cc`)
+- `make`
+- `ar` (used to create the static library)
+
+### Building the library
+
+- Run `make` (or `make all`) to create `libft.a`. Each `.c` file is compiled into an object
+  file (`.o`) with the `-Wall -Wextra -Werror` flags, and all object files are
+  then archived into `libft.a` with `ar`. Running `make` again does nothing if
+  no file has changed.
+- Run `make clean` to remove the object files. `libft.a` is kept.
+- Run `make fclean` to remove the object files and `libft.a`.
+- Run `make re` to rebuild everything from scratch (`fclean`, then `all`).
+
+### Using the library
+
+Include the header in your source file:
+
+```c
+#include "libft.h"
+```
+
+Then compile your program together with the library:
+
+```bash
+cc -Wall -Wextra -Werror main.c libft.a -o program
+```
+
+The library must come after your source files on the command line, because
+the linker reads its arguments from left to right.
+
+#### Alternative usage
+
+Link the library by name instead of by file path:
+
+```bash
+cc -Wall -Wextra -Werror main.c -L. -lft -o program
+```
+
+- `-L.` looks for libraries in the current directory.
+- `-lft` links `libft.a` (the linker adds the `lib` prefix and the `.a`
+  suffix).
+
+If your program is in another directory, tell the compiler where to find
+`libft.h` and `libft.a`:
+
+```bash
+cc -Wall -Wextra -Werror main.c -I path/to/libft -L path/to/libft -lft -o program
+```
+
+- `-I path/to/libft` looks for `libft.h` in that directory.
+
+## Resources
+
+- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`).
+- `man 7 ascii`: ASCII table, used for character ranges and case conversion.
+- [C header files – Codecademy](https://www.codecademy.com/resources/docs/c/header-files): How header files work.
+- [Makefile Tutorial](https://makefiletutorial.com): How to write a Makefile.
+
+### Use of AI
+
+- **Understanding concepts:** AI helped me understand topics I was unsure
+  about.
+- **README:** AI helped me with the Markdown syntax and corrected my English grammar.
