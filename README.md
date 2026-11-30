@@ -40,9 +40,24 @@ working with linked lists. The function prototypes are gathered in the
   always null-terminating the result.
 - `ft_strnstr`: Finds a substring within the first `len` characters of a
   string.
+- `ft_memset`: Fills the first `n` bytes of a memory area with a given byte.
+- `ft_memcpy`: Copies `n` bytes from one memory area to another (the areas
+  must not overlap).
+- `ft_memmove`: Copies `n` bytes from one memory area to another (the areas
+  may overlap).
+- `ft_memchr`: Finds the first occurrence of a byte in the first `n` bytes of
+  a memory area.
+- `ft_memcmp`: Compares the first `n` bytes of two memory areas.
 
 `strlcpy`, `strlcat` and `strnstr` come from BSD. glibc provides `strlcpy` and
 `strlcat` since version 2.38, but not `strnstr`.
+
+#### `<strings.h>`
+
+- `ft_bzero`: Sets the first `n` bytes of a memory area to zero.
+
+`bzero` comes from BSD and is not part of the C standard. `memset(s, 0, n)` is
+the standard equivalent.
 
 ## Instructions
 
@@ -102,7 +117,7 @@ cc -Wall -Wextra -Werror main.c -I path/to/libft -L path/to/libft -lft -o progra
 
 ## Resources
 
-- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`), and section 7.26, string handling (`<string.h>`).
+- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`), and section 7.26, string handling (`<string.h>`), including the rule that overlapping `memcpy` is undefined behaviour. Also section 7.22.1.4 (`<stdint.h>`), for the `uintptr_t` type used in `ft_memmove`.
 - `man 7 ascii`: ASCII table, used for character ranges and case conversion.
 - Linux manual pages, section 3 (`man 3 <function>` on Ubuntu): Behaviour of
   the original libc functions.
