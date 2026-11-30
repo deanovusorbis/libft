@@ -28,6 +28,22 @@ working with linked lists. The function prototypes are gathered in the
 - `ft_toupper`: Converts a lowercase letter to uppercase.
 - `ft_tolower`: Converts an uppercase letter to lowercase.
 
+#### `<string.h>`
+
+- `ft_strlen`: Returns the length of a string.
+- `ft_strchr`: Finds the first occurrence of a character in a string.
+- `ft_strrchr`: Finds the last occurrence of a character in a string.
+- `ft_strncmp`: Compares at most `n` characters of two strings.
+- `ft_strlcpy`: Copies a string into a buffer of a given size, always
+  null-terminating the result.
+- `ft_strlcat`: Appends a string to another within a buffer of a given size,
+  always null-terminating the result.
+- `ft_strnstr`: Finds a substring within the first `len` characters of a
+  string.
+
+`strlcpy`, `strlcat` and `strnstr` come from BSD. glibc provides `strlcpy` and
+`strlcat` since version 2.38, but not `strnstr`.
+
 ## Instructions
 
 ### Requirements
@@ -86,8 +102,11 @@ cc -Wall -Wextra -Werror main.c -I path/to/libft -L path/to/libft -lft -o progra
 
 ## Resources
 
-- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`).
+- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`), and section 7.26, string handling (`<string.h>`).
 - `man 7 ascii`: ASCII table, used for character ranges and case conversion.
+- Linux manual pages, section 3 (`man 3 <function>` on Ubuntu): Behaviour of
+  the original libc functions.
+- FreeBSD manual pages for [`strlcpy`](https://man.freebsd.org/cgi/man.cgi?query=strlcpy) and [`strlcat`](https://man.freebsd.org/cgi/man.cgi?query=strlcat): Behaviour of `strlcpy` and `strlcat`.
 - [C header files – Codecademy](https://www.codecademy.com/resources/docs/c/header-files): How header files work.
 - [Makefile Tutorial](https://makefiletutorial.com): How to write a Makefile.
 
