@@ -48,6 +48,7 @@ working with linked lists. The function prototypes are gathered in the
 - `ft_memchr`: Finds the first occurrence of a byte in the first `n` bytes of
   a memory area.
 - `ft_memcmp`: Compares the first `n` bytes of two memory areas.
+- `ft_strdup`: Returns a newly allocated copy of a string.
 
 `strlcpy`, `strlcat` and `strnstr` come from BSD. glibc provides `strlcpy` and
 `strlcat` since version 2.38, but not `strnstr`.
@@ -58,6 +59,16 @@ working with linked lists. The function prototypes are gathered in the
 
 `bzero` comes from BSD and is not part of the C standard. `memset(s, 0, n)` is
 the standard equivalent.
+
+#### `<stdlib.h>`
+
+- `ft_atoi`: Converts the initial part of a string to an `int`.
+- `ft_calloc`: Allocates memory for an array of `nmemb` elements of `size`
+  bytes each and sets it to zero. Returns `NULL` if `nmemb * size` would
+  overflow.
+
+If `nmemb` or `size` is `0`, `ft_calloc` returns a unique pointer that can be
+passed to `free()`.
 
 ## Instructions
 
@@ -117,7 +128,7 @@ cc -Wall -Wextra -Werror main.c -I path/to/libft -L path/to/libft -lft -o progra
 
 ## Resources
 
-- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`), and section 7.26, string handling (`<string.h>`), including the rule that overlapping `memcpy` is undefined behaviour. Also section 7.22.1.4 (`<stdint.h>`), for the `uintptr_t` type used in `ft_memmove`.
+- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`), and section 7.26, string handling (`<string.h>`), including the rule that overlapping `memcpy` is undefined behaviour. Also section 7.22.1.4 (`<stdint.h>`), for the `uintptr_t` type used in `ft_memmove` and the `SIZE_MAX` macro used in `ft_calloc`, as well as the general utilities section (`<stdlib.h>`) for `atoi` and `calloc`.
 - `man 7 ascii`: ASCII table, used for character ranges and case conversion.
 - Linux manual pages, section 3 (`man 3 <function>` on Ubuntu): Behaviour of
   the original libc functions.
