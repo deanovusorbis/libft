@@ -92,6 +92,34 @@ working with linked lists. The function prototypes are gathered in the
   descriptor.
 - `ft_putnbr_fd`: Writes an integer to the given file descriptor.
 
+### Part 3: Linked list
+
+The list functions work on the following structure, declared in `libft.h`:
+
+```c
+typedef struct s_list
+{
+	void			*content;
+	struct s_list	*next;
+}	t_list;
+```
+
+- `ft_lstnew`: Allocates a new node with the given content and `next` set to
+  `NULL`.
+- `ft_lstadd_front`: Adds a node at the beginning of a list.
+- `ft_lstsize`: Counts the nodes in a list.
+- `ft_lstlast`: Returns the last node of a list, or `NULL` if the list is
+  empty.
+- `ft_lstadd_back`: Adds a node at the end of a list.
+- `ft_lstdelone`: Frees a node's content with `del`, then frees the node. The
+  next node is not freed.
+- `ft_lstclear`: Frees a node and all the nodes after it, then sets the
+  pointer to the list to `NULL`.
+- `ft_lstiter`: Applies a function to the content of each node.
+- `ft_lstmap`: Creates a new list by applying a function to the content of
+  each node. If an allocation fails, everything created so far is freed and
+  `NULL` is returned.
+
 ## Instructions
 
 ### Requirements
@@ -156,6 +184,7 @@ cc -Wall -Wextra -Werror main.c -I path/to/libft -L path/to/libft -lft -o progra
   the original libc functions.
 - FreeBSD manual pages for [`strlcpy`](https://man.freebsd.org/cgi/man.cgi?query=strlcpy) and [`strlcat`](https://man.freebsd.org/cgi/man.cgi?query=strlcat): Behaviour of `strlcpy` and `strlcat`.
 - [C header files – Codecademy](https://www.codecademy.com/resources/docs/c/header-files): How header files work.
+- [Linked List Data Structure – GeeksforGeeks](https://www.geeksforgeeks.org/dsa/linked-list-data-structure/): How linked lists work.
 - [Makefile Tutorial](https://makefiletutorial.com): How to write a Makefile.
 
 ### Use of AI

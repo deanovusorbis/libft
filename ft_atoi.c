@@ -33,7 +33,7 @@ static int	ft_isspace(int c)
 int	ft_atoi(const char *nptr)
 {
 	int		sign;
-	int		result;
+	long	result;
 	size_t	i;
 
 	sign = 1;
@@ -54,5 +54,5 @@ int	ft_atoi(const char *nptr)
 		i++;
 	}
 	result *= sign;
-	return (result);
+	return ((int)result);
 }
