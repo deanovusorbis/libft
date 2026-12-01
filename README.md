@@ -70,6 +70,16 @@ the standard equivalent.
 If `nmemb` or `size` is `0`, `ft_calloc` returns a unique pointer that can be
 passed to `free()`.
 
+### Part 2: Additional functions
+
+#### Output to a file descriptor
+
+- `ft_putchar_fd`: Writes a character to the given file descriptor.
+- `ft_putstr_fd`: Writes a string to the given file descriptor.
+- `ft_putendl_fd`: Writes a string followed by a newline to the given file
+  descriptor.
+- `ft_putnbr_fd`: Writes an integer to the given file descriptor.
+
 ## Instructions
 
 ### Requirements
