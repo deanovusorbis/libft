@@ -35,11 +35,13 @@ working with linked lists. The function prototypes are gathered in the
 - `ft_strrchr`: Finds the last occurrence of a character in a string.
 - `ft_strncmp`: Compares at most `n` characters of two strings.
 - `ft_strlcpy`: Copies a string into a buffer of a given size, always
-  null-terminating the result.
+  null-terminating the result. Comes from BSD; glibc provides it since
+  version 2.38.
 - `ft_strlcat`: Appends a string to another within a buffer of a given size,
-  always null-terminating the result.
+  always null-terminating the result. Comes from BSD; glibc provides it since
+  version 2.38.
 - `ft_strnstr`: Finds a substring within the first `len` characters of a
-  string.
+  string. Comes from BSD; not available in glibc.
 - `ft_memset`: Fills the first `n` bytes of a memory area with a given byte.
 - `ft_memcpy`: Copies `n` bytes from one memory area to another (the areas
   must not overlap).
@@ -50,30 +52,40 @@ working with linked lists. The function prototypes are gathered in the
 - `ft_memcmp`: Compares the first `n` bytes of two memory areas.
 - `ft_strdup`: Returns a newly allocated copy of a string.
 
-`strlcpy`, `strlcat` and `strnstr` come from BSD. glibc provides `strlcpy` and
-`strlcat` since version 2.38, but not `strnstr`.
-
 #### `<strings.h>`
 
-- `ft_bzero`: Sets the first `n` bytes of a memory area to zero.
-
-`bzero` comes from BSD and is not part of the C standard. `memset(s, 0, n)` is
-the standard equivalent.
+- `ft_bzero`: Sets the first `n` bytes of a memory area to zero. Comes from
+  BSD and is not part of the C standard; `memset(s, 0, n)` is the standard
+  equivalent.
 
 #### `<stdlib.h>`
 
 - `ft_atoi`: Converts the initial part of a string to an `int`.
 - `ft_calloc`: Allocates memory for an array of `nmemb` elements of `size`
   bytes each and sets it to zero. Returns `NULL` if `nmemb * size` would
-  overflow.
-
-If `nmemb` or `size` is `0`, `ft_calloc` returns a unique pointer that can be
-passed to `free()`.
+  overflow. If `nmemb` or `size` is `0`, returns a unique pointer that can be
+  passed to `free()`.
 
 ### Part 2: Additional functions
 
-#### Output to a file descriptor
-
+- `ft_substr`: Returns a new string containing up to `len` characters of `s`,
+  starting at index `start`. Returns `NULL` if `s` is `NULL` or the
+  allocation fails.
+- `ft_strjoin`: Returns a new string made of `s1` followed by `s2`. Returns
+  `NULL` if either string is `NULL` or the allocation fails.
+- `ft_strtrim`: Returns a copy of `s1` with the characters in `set` removed
+  from its beginning and end. Returns `NULL` if either argument is `NULL` or
+  the allocation fails.
+- `ft_split`: Splits a string by the delimiter `c` and returns a
+  `NULL`-terminated array of new strings. Returns `NULL` if `s` is `NULL` or
+  any allocation fails.
+- `ft_itoa`: Returns a new string representing the given integer. Returns
+  `NULL` if the allocation fails.
+- `ft_strmapi`: Returns a new string made by applying a function to each
+  character of `s` and its index. Returns `NULL` if an argument is `NULL` or
+  the allocation fails.
+- `ft_striteri`: Applies a function to each character of `s`, in place, with
+  its index.
 - `ft_putchar_fd`: Writes a character to the given file descriptor.
 - `ft_putstr_fd`: Writes a string to the given file descriptor.
 - `ft_putendl_fd`: Writes a string followed by a newline to the given file
@@ -138,7 +150,7 @@ cc -Wall -Wextra -Werror main.c -I path/to/libft -L path/to/libft -lft -o progra
 
 ## Resources
 
-- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`), and section 7.26, string handling (`<string.h>`), including the rule that overlapping `memcpy` is undefined behaviour. Also section 7.22.1.4 (`<stdint.h>`), for the `uintptr_t` type used in `ft_memmove` and the `SIZE_MAX` macro used in `ft_calloc`, as well as the general utilities section (`<stdlib.h>`) for `atoi` and `calloc`.
+- [ISO/IEC 9899 (C standard), working draft N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf): Section 7.4, character handling (`<ctype.h>`), and section 7.26, string handling (`<string.h>`), including the rule that overlapping `memcpy` is undefined behaviour. Also section 7.22.1.4 (`<stdint.h>`), for the `uintptr_t` type used in `ft_memmove`: comparing pointers to different objects with `<` is undefined behaviour (section 6.5.9, paragraph 6), so `ft_memmove` converts both addresses to `uintptr_t` and compares them as integers; also the `SIZE_MAX` macro used in `ft_calloc`, as well as the general utilities section (`<stdlib.h>`) for `atoi` and `calloc`.
 - `man 7 ascii`: ASCII table, used for character ranges and case conversion.
 - Linux manual pages, section 3 (`man 3 <function>` on Ubuntu): Behaviour of
   the original libc functions.
